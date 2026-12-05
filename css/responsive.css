@@ -1,0 +1,44 @@
+@media (max-width: 1024px) {
+    .nav-links a:first-child { display: none; }
+    .search-box { max-width: 320px; }
+    .goal-grid { grid-template-columns: 1fr 1fr; }
+    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .audience-links { gap: 25px; }
+    .navbar-container,
+    .hero-container { width: calc(100% - 40px); }
+    .hero-container { grid-template-columns: 1fr 1fr; height: 300px; }
+    .hero-main-card,
+    .hero-promo-card { height: 300px; }
+    .hero-text { padding-top: 55px; }
+}
+
+@media (max-width: 768px) {
+    .navbar { height: 64px; }
+    .navbar-container { width: calc(100% - 28px); }
+    .navbar .nav-links, .btn-explore, .degree-link, .search-box { display: none; }
+    .logo { font-size: 24px; }
+    .audience-bar { overflow-x: auto; justify-content: flex-start; }
+    .audience-links { min-width: 680px; padding: 0 14px; justify-content: space-between; gap: 20px; }
+
+    .hero-container { flex-direction: column; }
+    .hero-container { width: calc(100% - 28px); height: auto; grid-template-columns: 1fr; }
+    .hero-main-card,
+    .hero-promo-card { height: 300px; }
+    .hero-text, .hero-image { max-width: 100%; }
+    .hero-text h1 { font-size: 36px; }
+
+    .course-grid { grid-template-columns: 1fr; }
+    .category-tabs { overflow-x: auto; white-space: nowrap; }
+    .partner-logos { grid-template-columns: repeat(2, 1fr); }
+    .goal-grid { grid-template-columns: 1fr; }
+    .footer-container { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+}
+
+@media (max-width: 480px) {
+    .hero-section { padding: 24px 0; }
+    .hero-text h1 { font-size: 30px; }
+    .hero-image img { max-height: 260px; }
+    .courses-section, .goal-section { padding: 40px 0; }
+    .footer-container { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,174 @@
+:root {
+    --blue: #003768;
+    --blue-hover: #00294e;
+    --blue-dark: #00294e;
+    --ink: #1f1f1f;
+    --muted: #626262;
+    --border: #d8dfe6;
+    --light-blue: #eef4f8;
+    --primary-color: #003768;
+    --primary-hover: #00294e;
+    --bg-light: #ffffff;
+}
+
+body {
+    background: #fff;
+}
+
+.brand-banner {
+    width: 100%;
+    overflow: hidden;
+    background: #b52934;
+}
+
+.brand-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.audience-bar {
+    background: #fff;
+    border-bottom: 1px solid #d8dfe6;
+}
+
+.audience-links a {
+    color: #003768;
+}
+
+.audience-links a.active {
+    border-bottom-color: #003768;
+    font-weight: 700;
+}
+
+.main-header,
+.business-header,
+.campus-header,
+.government-header {
+    background: #fff;
+    border-color: #d8dfe6;
+}
+
+.campus-header,
+.government-header {
+    top: 0;
+}
+
+.coursera-logo,
+.business-logo,
+.campus-logo,
+.government-logo {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.coursera-logo img,
+.business-logo img,
+.campus-logo img,
+.government-logo img {
+    display: block;
+    width: 190px;
+    height: auto;
+    max-height: 52px;
+    object-fit: contain;
+}
+
+.hero-ai-card {
+    background: linear-gradient(135deg, #003768 0%, #0c5688 100%);
+}
+
+.hero-security-card {
+    background: linear-gradient(135deg, #003768, #0c5688);
+}
+
+.floating-icon {
+    background: linear-gradient(135deg, #0b619b, #003768);
+}
+
+.business-hero,
+.campus-hero,
+.government-hero {
+    background: #fff;
+}
+
+.stats-section,
+.government-trust {
+    background: #003768;
+}
+
+.contact-section,
+.campus-contact-section,
+.impact-section {
+    background: #003768;
+}
+
+.impact-layout .government-eyebrow {
+    color: #d7e9f8;
+}
+
+.platform-section,
+.solutions-section,
+.workforce-section {
+    background: #f3f7fa;
+}
+
+.partner-section,
+.plans-section,
+.site-footer {
+    background: #fff;
+}
+
+.data-image,
+.excel-image,
+.healthcare-image,
+.agent-image,
+.cloud-image,
+.ai-image,
+.ibm-image,
+.resource-blue,
+.resource-purple,
+.resource-green,
+.story-one,
+.story-two,
+.story-three,
+.resource-one,
+.resource-two,
+.resource-three {
+    background: linear-gradient(135deg, #003768, #3c78a2);
+}
+
+.contact-button,
+.primary-button,
+.campus-contact,
+.campus-primary,
+.government-contact,
+.government-primary,
+.government-trust,
+.government-contact-section {
+    background-color: #003768;
+}
+
+.explore-dropdown,
+.business-dropdown,
+.campus-dropdown,
+.government-dropdown {
+    border-color: #d8dfe6;
+}
+
+.coursera-footer-links a,
+.footer-bottom a,
+.campus-text-link,
+.government-text-link {
+    color: #003768;
+}
+
+@media (max-width: 780px) {
+    .coursera-logo img,
+    .business-logo img,
+    .campus-logo img,
+    .government-logo img {
+        width: 155px;
+        max-height: 42px;
+    }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Đang học: IBM Data Analyst | Coursera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/learning.css">
+    <script src="js/ibm-data-course.js" defer></script>
+    <script src="js/learning.js" defer></script>
+</head>
+<body>
+    <header class="learning-topbar">
+        <a class="learning-brand" href="index.html" aria-label="Vạn Lang University - trang chủ">
+            <img src="assets/brand/vanlang-logo.png" alt="Vạn Lang University">
+        </a>
+        <div class="learning-course-crumb">
+            <span>Chứng chỉ Chuyên môn IBM</span>
+            <strong>IBM Data Analyst</strong>
+        </div>
+        <div class="learning-top-actions">
+            <div class="top-progress" aria-label="Tiến độ khóa học">
+                <span id="top-progress-label">0% hoàn thành</span>
+                <span class="top-progress-track"><span id="top-progress-fill"></span></span>
+            </div>
+            <a class="back-to-course" href="course.html?id=ibm-data-analyst">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                <span>Trang chứng chỉ</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="learning-layout">
+        <aside class="learning-sidebar" id="learning-sidebar" aria-label="Nội dung khóa học">
+            <div class="sidebar-heading">
+                <div>
+                    <p class="sidebar-kicker">LỘ TRÌNH HỌC</p>
+                    <h1>IBM Data Analyst</h1>
+                </div>
+                <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Đóng mục lục">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-copy"><span>Tiến độ của bạn</span><strong id="sidebar-progress-label">0%</strong></div>
+                <div class="sidebar-progress-track"><span id="sidebar-progress-fill"></span></div>
+                <span id="sidebar-lesson-count">0 / 36 bài học hoàn thành</span>
+            </div>
+            <nav class="module-list" id="module-list" aria-label="Học phần và bài học"></nav>
+            <p class="sidebar-note">Tiến độ được lưu trên trình duyệt này.</p>
+        </aside>
+
+        <main class="learning-main">
+            <div class="learning-mobile-bar">
+                <button id="sidebar-open" type="button" aria-controls="learning-sidebar" aria-expanded="false">
+                    <i class="fa-solid fa-list" aria-hidden="true"></i> Nội dung khóa học
+                </button>
+                <span id="mobile-progress-label">0%</span>
+            </div>
+            <article class="lesson-panel">
+                <div class="lesson-breadcrumb" id="lesson-breadcrumb"></div>
+                <div class="lesson-heading">
+                    <div>
+                        <p class="lesson-type">BÀI HỌC</p>
+                        <h1 id="lesson-title"></h1>
+                    </div>
+                    <span class="lesson-duration" id="lesson-duration"></span>
+                </div>
+                <div class="lesson-content" id="lesson-content"></div>
+                <section class="lesson-quiz" id="lesson-quiz" hidden aria-labelledby="quiz-title">
+                    <p class="quiz-kicker">KIỂM TRA NHANH</p>
+                    <h2 id="quiz-title">Câu hỏi ôn tập</h2>
+                    <fieldset>
+                        <legend id="quiz-question"></legend>
+                        <div id="quiz-options"></div>
+                    </fieldset>
+                    <button class="quiz-submit" id="quiz-submit" type="button">Kiểm tra câu trả lời</button>
+                    <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+                </section>
+                <div class="lesson-completion">
+                    <p id="lesson-status" role="status" aria-live="polite"></p>
+                    <button class="complete-button" id="complete-button" type="button">
+                        <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                        Đánh dấu đã hoàn thành
+                    </button>
+                </div>
+            </article>
+            <nav class="lesson-navigation" aria-label="Điều hướng bài học">
+                <button id="previous-lesson" type="button">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span><small>BÀI TRƯỚC</small><strong>Quay lại</strong></span>
+                </button>
+                <button id="next-lesson" type="button">
+                    <span><small>BÀI TIẾP THEO</small><strong>Tiếp tục học</strong></span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </nav>
+        </main>
+    </div>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+</body>
+</html>

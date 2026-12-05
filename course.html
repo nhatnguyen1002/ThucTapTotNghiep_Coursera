@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa học | Coursera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared-header.css">
+    <link rel="stylesheet" href="css/shared-footer.css">
+    <link rel="stylesheet" href="css/personal.css">
+    <link rel="stylesheet" href="css/brand-theme.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/course-pages.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/shared-footer.js" defer></script>
+    <script src="js/courses.js?v=5" defer></script>
+</head>
+<body>
+    <nav class="audience-bar" aria-label="Chọn đối tượng Coursera">
+        <div class="audience-links">
+            <a class="active" href="index.html">Dành cho cá nhân</a>
+            <a href="business.html">Dành cho doanh nghiệp</a>
+            <a href="campus.html">Dành cho trường đại học</a>
+            <a href="government.html">Dành cho chính phủ</a>
+        </div>
+    </nav>
+
+    <header class="main-header">
+        <div class="header-inner">
+            <button class="menu-button" type="button" aria-label="Mở điều hướng" aria-expanded="false" aria-controls="mobile-navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a class="coursera-logo" href="index.html" aria-label="Vạn Lang University">
+                <img src="assets/brand/vanlang-logo.png" alt="Vạn Lang University">
+            </a>
+            <div class="explore-wrap">
+                <button class="explore-button" type="button" aria-expanded="false" aria-controls="explore-menu">
+                    Khám phá <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="explore-dropdown" id="explore-menu" role="menu">
+                    <div class="dropdown-column">
+                        <h3>Mục tiêu</h3>
+                        <a href="index.html#courses">Khóa học phổ biến</a>
+                        <a href="index.html#courses">Chứng chỉ chuyên môn</a>
+                    </div>
+                    <div class="dropdown-column">
+                        <h3>Chủ đề</h3>
+                        <a href="index.html#courses">Trí tuệ nhân tạo</a>
+                        <a href="index.html#courses">Phân tích dữ liệu</a>
+                    </div>
+                </div>
+            </div>
+            <form class="search-form" id="course-search-form" role="search" action="index.html#courses" autocomplete="off">
+                <input type="search" maxlength="100" placeholder="Bạn muốn học gì?" aria-label="Tìm khóa học" aria-controls="desktop-course-suggestions" aria-autocomplete="list" aria-expanded="false">
+                <div class="course-search-suggestions" id="desktop-course-suggestions" hidden>
+                    <p class="course-search-suggestion-status" role="status" aria-live="polite"></p>
+                    <div class="course-search-suggestion-list" role="list"></div>
+                </div>
+            </form>
+            <button class="header-search-button" type="submit" form="course-search-form" aria-label="Tìm kiếm">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <div class="header-actions">
+                <button class="ai-button" type="button" aria-label="Tính năng AI">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+                <button class="login-link" type="button" data-auth-open="login">Đăng nhập</button>
+                <button class="join-button" type="button" data-auth-open="register">Tham gia miễn phí</button>
+            </div>
+        </div>
+        <nav class="mobile-navigation" id="mobile-navigation" aria-label="Điều hướng trên thiết bị di động">
+            <form class="mobile-search" role="search" action="index.html#courses" autocomplete="off">
+                <input type="search" maxlength="100" placeholder="Bạn muốn học gì?" aria-label="Tìm khóa học" aria-controls="mobile-course-suggestions" aria-autocomplete="list" aria-expanded="false">
+                <div class="course-search-suggestions" id="mobile-course-suggestions" hidden>
+                    <p class="course-search-suggestion-status" role="status" aria-live="polite"></p>
+                    <div class="course-search-suggestion-list" role="list"></div>
+                </div>
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+            <a href="index.html#courses">Khám phá khóa học</a>
+            <button type="button" data-auth-open="login">Đăng nhập</button>
+            <button type="button" data-auth-open="register">Tạo tài khoản</button>
+        </nav>
+    </header>
+
+    <main id="course-detail" class="course-page"></main>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+        <div class="auth-dialog-header">
+            <div>
+                <p class="auth-eyebrow">VAN LANG UNIVERSITY</p>
+                <h2 id="auth-title">Welcome back</h2>
+                <p class="auth-description" id="auth-description">Đăng nhập để tiếp tục học hoặc tạo tài khoản để bắt đầu.</p>
+            </div>
+            <button class="auth-close" type="button" aria-label="Đóng biểu mẫu">&times;</button>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Tùy chọn tài khoản">
+            <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true" data-auth-mode="login">Đăng nhập</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" data-auth-mode="register">Tạo tài khoản</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+            <label class="auth-name-field" hidden>
+                Họ và tên
+                <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Tên của bạn" disabled>
+            </label>
+            <label>
+                Email
+                <input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com">
+            </label>
+            <label>
+                Mật khẩu
+                <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="Ít nhất 8 ký tự">
+            </label>
+            <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+            <button class="auth-submit" type="submit">Đăng nhập</button>
+            <p class="auth-privacy">Thông tin tài khoản được lưu an toàn cho dự án này.</p>
+        </form>
+    </dialog>
+
+    <div id="shared-footer"></div>
+    <script src="js/auth.js" defer></script>
+</body>
+</html>

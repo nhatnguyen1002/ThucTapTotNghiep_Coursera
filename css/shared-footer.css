@@ -1,0 +1,123 @@
+.coursera-footer {
+    border-top: 1px solid #dedede;
+    background: white;
+    font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+}
+
+.coursera-footer-inner {
+    width: min(1740px, calc(100% - 90px));
+    min-height: 390px;
+    margin-inline: auto;
+    padding: 22px 0 35px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 30px;
+}
+
+.coursera-footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 70px;
+}
+
+.coursera-footer-links div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.coursera-footer-links a {
+    color: #0056d2;
+    font-size: 15px;
+    line-height: 1.15;
+}
+
+.coursera-app-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.coursera-app-links > a {
+    width: 190px;
+    height: 58px;
+    border-radius: 7px;
+    background: #050505;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    gap: 8px;
+}
+
+.coursera-app-links small,
+.coursera-app-links strong {
+    display: block;
+    white-space: nowrap;
+}
+
+.coursera-app-links small { font-size: 12px; line-height: 1; }
+.coursera-app-links strong { font-size: 20px; line-height: 1.05; }
+.store-icon { width: 34px; font-size: 30px; text-align: center; }
+
+.coursera-footer-bottom {
+    border-top: 1px solid #e5e5e5;
+}
+
+.coursera-footer-bottom-inner {
+    width: min(1740px, calc(100% - 90px));
+    height: 86px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+}
+
+.social-links {
+    display: flex;
+    gap: 14px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1f1f1f;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+@media (max-width: 780px) {
+    .coursera-footer-inner {
+        width: calc(100% - 32px);
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .coursera-footer-links {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 20px;
+    }
+
+    .coursera-app-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .coursera-app-links > a {
+        width: 175px;
+    }
+
+    .coursera-footer-bottom-inner {
+        width: calc(100% - 32px);
+        height: auto;
+        min-height: 100px;
+        gap: 16px;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,222 @@
+.auth-dialog {
+    position: fixed;
+    top: 50dvh;
+    left: 50vw;
+    width: min(460px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(760px, calc(100vh - 32px));
+    max-height: min(760px, calc(100dvh - 32px));
+    margin: 0;
+    padding: 32px;
+    border: 1px solid #e4e9f0;
+    border-radius: 18px;
+    color: var(--ink);
+    background: white;
+    box-shadow: 0 28px 90px rgba(13, 35, 67, .28);
+    transform: translate(-50%, -50%);
+}
+
+.auth-dialog::backdrop {
+    background: rgba(15, 25, 40, .52);
+    backdrop-filter: blur(4px);
+}
+
+.auth-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.auth-eyebrow {
+    margin-bottom: 9px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.auth-dialog h2 {
+    font-size: clamp(24px, 5vw, 29px);
+    line-height: 1.12;
+    letter-spacing: -.025em;
+}
+
+.auth-description {
+    max-width: 340px;
+    margin-top: 9px;
+    color: #5e6b7b;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.auth-close {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f6fa;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.auth-close:hover {
+    background: #e8eef5;
+}
+
+.auth-tabs {
+    margin: 25px 0 22px;
+    padding: 4px;
+    border: 1px solid #e4e9f0;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f5f7fa;
+}
+
+.auth-tab {
+    min-height: 40px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+.auth-tab.active {
+    color: var(--blue);
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(22, 42, 69, .14);
+}
+
+.auth-form,
+.auth-form label {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form [hidden],
+.header-actions [hidden],
+.mobile-navigation [hidden] {
+    display: none !important;
+}
+
+.auth-form {
+    gap: 15px;
+}
+
+.auth-form label {
+    gap: 8px;
+    color: #263445;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-form input {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1px solid #b8c3d0;
+    border-radius: 8px;
+    color: var(--ink);
+    background: white;
+    font-size: 15px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.auth-form input::placeholder {
+    color: #8995a4;
+}
+
+.auth-form input:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, .14);
+}
+
+.auth-message {
+    min-height: 0;
+    margin: -2px 0;
+    color: #a32626;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.auth-message.success {
+    color: #17653a;
+}
+
+.auth-submit {
+    min-height: 50px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: var(--blue);
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 86, 210, .18);
+    transition: background-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+    background: var(--blue-hover);
+    box-shadow: 0 6px 14px rgba(0, 86, 210, .24);
+    transform: translateY(-1px);
+}
+
+.auth-submit:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.auth-privacy {
+    margin-top: 1px;
+    color: #697789;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.auth-dialog :focus-visible {
+    outline: 3px solid rgba(0, 86, 210, .35);
+    outline-offset: 2px;
+}
+
+.account-name {
+    max-width: 150px;
+    overflow: hidden;
+    color: var(--ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.logout-button {
+    padding: 8px 12px;
+    border: 1px solid var(--blue);
+    border-radius: 4px;
+    color: var(--blue);
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .auth-dialog {
+        padding: 26px 22px;
+        border-radius: 16px;
+    }
+
+    .auth-dialog h2 {
+        font-size: 25px;
+    }
+
+    .account-name {
+        display: none;
+    }
+}

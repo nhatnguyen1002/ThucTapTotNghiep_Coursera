@@ -1,0 +1,50 @@
+.audience-bar {
+    height: 43px;
+    background: #201d3f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audience-links {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 58px;
+}
+
+.audience-links a {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 15px;
+}
+
+.audience-links a.active {
+    border-bottom: 2px solid #7ca4ff;
+}
+
+button {
+    font-family: inherit;
+}
+
+@media (max-width: 1050px) {
+    .audience-links {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+    .audience-bar {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .audience-links {
+        min-width: 680px;
+        padding-inline: 16px;
+        gap: 20px;
+        justify-content: space-between;
+    }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coursera | Online Courses, Certificates, & Degrees</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared-header.css">
+    <link rel="stylesheet" href="css/shared-footer.css">
+    <link rel="stylesheet" href="css/personal.css">
+    <link rel="stylesheet" href="css/brand-theme.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/course-pages.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/shared-footer.js" defer></script>
+</head>
+<body>
+    <nav class="audience-bar" aria-label="Choose Coursera audience">
+        <div class="audience-links">
+            <a class="active" href="index.html">For Individuals</a>
+            <a href="business.html">For Business</a>
+            <a href="campus.html">For Universities</a>
+            <a href="government.html">For Governments</a>
+        </div>
+    </nav>
+
+    <header class="main-header">
+        <div class="header-inner">
+            <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a class="coursera-logo" href="index.html" aria-label="Van Lang University">
+                <img src="assets/brand/vanlang-logo.png" alt="Van Lang University">
+            </a>
+            <div class="explore-wrap">
+                <button class="explore-button" type="button" aria-expanded="false" aria-controls="explore-menu">
+                    Explore <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="explore-dropdown" id="explore-menu" role="menu">
+                    <div class="dropdown-column">
+                        <h3>Goals</h3>
+                        <a href="#courses">Take a free course</a>
+                        <a href="#courses">Earn a certificate</a>
+                        <a href="#courses">Earn a degree</a>
+                        <a href="#courses">Advance my career</a>
+                    </div>
+                    <div class="dropdown-column">
+                        <h3>Subjects</h3>
+                        <a href="#courses">Artificial Intelligence</a>
+                        <a href="#courses">Business</a>
+                        <a href="#courses">Data Science</a>
+                        <a href="#courses">Computer Science</a>
+                    </div>
+                </div>
+            </div>
+            <form class="search-form" id="course-search-form" role="search" autocomplete="off">
+                <input type="search" maxlength="100" placeholder="What do you want to learn?" aria-label="Search courses" aria-controls="desktop-course-suggestions" aria-autocomplete="list" aria-expanded="false">
+                <div class="course-search-suggestions" id="desktop-course-suggestions" hidden>
+                    <p class="course-search-suggestion-status" role="status" aria-live="polite"></p>
+                    <div class="course-search-suggestion-list" role="list"></div>
+                </div>
+            </form>
+            <button class="header-search-button" type="submit" form="course-search-form" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <div class="header-actions">
+                <button class="ai-button" type="button" aria-label="AI features">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+                <button class="login-link" type="button" data-auth-open="login">Log in</button>
+                <button class="join-button" type="button" data-auth-open="register">Join for Free</button>
+            </div>
+        </div>
+        <nav class="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
+            <form class="mobile-search" id="mobile-course-search-form" role="search" autocomplete="off">
+                <input type="search" maxlength="100" placeholder="What do you want to learn?" aria-label="Search courses" aria-controls="mobile-course-suggestions" aria-autocomplete="list" aria-expanded="false">
+                <div class="course-search-suggestions" id="mobile-course-suggestions" hidden>
+                    <p class="course-search-suggestion-status" role="status" aria-live="polite"></p>
+                    <div class="course-search-suggestion-list" role="list"></div>
+                </div>
+                <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+            <a href="#courses">Explore courses</a>
+            <a href="#courses">Earn a degree</a>
+            <a href="#courses">Find your career</a>
+            <button type="button" data-auth-open="login">Log in</button>
+            <button type="button" data-auth-open="register">Create account</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section" aria-label="Featured courses">
+            <div class="hero-track">
+                <article class="hero-card hero-ai-card">
+                    <div class="hero-copy">
+                        <h1>Learn AI from the companies building it</h1>
+                        <p>Courses and certificates from Google, OpenAI, Anthropic, IBM — for every level and role.</p>
+                        <a href="#courses">Explore AI courses <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="ai-visual" aria-hidden="true">
+                        <div class="ai-person"></div>
+                        <span class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Series</span>
+                        <span class="floating-icon icon-one"><i class="fa-solid fa-brain"></i></span>
+                        <span class="floating-icon icon-two"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                        <span class="floating-icon icon-three"><i class="fa-solid fa-laptop-code"></i></span>
+                    </div>
+                </article>
+
+                <article class="hero-card hero-health-card">
+                    <div class="health-copy">
+                        <span class="google-name">Google</span>
+                        <h2>Reclaim time for patient care with practical AI skills</h2>
+                        <p>Gain practical AI skills to save time and focus on the work you care about. Approved for 5 CME credits.</p>
+                        <a href="#">Enroll now <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="health-image" aria-hidden="true">
+                        <span class="specialization-chip">AI Healthcare<br>Professionals</span>
+                        <span class="privacy-chip">Protect Patient Privacy</span>
+                        <span class="hours-chip">Finish in Under 5 Hours</span>
+                    </div>
+                </article>
+
+                <article class="hero-card hero-security-card">
+                    <div class="hero-copy">
+                        <span class="hero-kicker">IBM CERTIFICATE</span>
+                        <h2>Build practical cybersecurity skills</h2>
+                        <p>Prepare for an in-demand career with expert-led training.</p>
+                        <a href="#">Explore cybersecurity <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+            <div class="carousel-dots" aria-label="Carousel pages">
+                <button class="active" type="button" aria-label="Page 1"></button>
+                <button type="button" aria-label="Page 2"></button>
+                <button type="button" aria-label="Page 3"></button>
+                <button type="button" aria-label="Page 4"></button>
+            </div>
+        </section>
+
+        <section class="popular-section" id="courses" aria-labelledby="popular-title">
+            <h2 id="popular-title">Khóa học mới và phổ biến</h2>
+            <div class="popular-grid" id="course-catalog" aria-live="polite"></div>
+            <div class="partner-strip">
+                <h2>Học từ các trường đại học và công ty hàng đầu</h2>
+                <div class="partner-list" aria-label="Đối tác đào tạo">
+                    <span><b class="partner-google">G</b> Google</span>
+                    <span><b class="partner-ibm">IBM</b> IBM</span>
+                    <span><b class="partner-microsoft">▦</b> Microsoft</span>
+                    <span><b class="partner-openai">AI</b> OpenAI</span>
+                    <span><b class="partner-cloud">☁</b> Google Cloud</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="goal-section" aria-labelledby="goal-title">
+            <div class="goal-inner">
+                <h2 id="goal-title">Explore roles in high-demand fields</h2>
+                <div class="role-grid">
+                    <a href="#">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <div><span>Data Analyst</span><strong>Build data analysis skills</strong></div>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fa-solid fa-code"></i>
+                        <div><span>Software Developer</span><strong>Create applications and systems</strong></div>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div><span>Cybersecurity Analyst</span><strong>Protect systems and data</strong></div>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+        <div class="auth-dialog-header">
+            <div>
+                <p class="auth-eyebrow">VAN LANG UNIVERSITY</p>
+                <h2 id="auth-title">Welcome back</h2>
+                <p class="auth-description" id="auth-description">Sign in to continue learning, or create an account to get started.</p>
+            </div>
+            <button class="auth-close" type="button" aria-label="Close sign-in form">&times;</button>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true" data-auth-mode="login">Log in</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" data-auth-mode="register">Create account</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+            <label class="auth-name-field" hidden>
+                Full name
+                <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" disabled>
+            </label>
+            <label>
+                Email
+                <input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com">
+            </label>
+            <label>
+                Password
+                <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="At least 8 characters">
+            </label>
+            <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+            <button class="auth-submit" type="submit">Log in</button>
+            <p class="auth-privacy">Your account details are stored securely for this project.</p>
+        </form>
+    </dialog>
+
+    <div id="shared-footer"></div>
+    <script src="js/courses.js?v=5" defer></script>
+    <script src="js/auth.js" defer></script>
+</body>
+</html>
