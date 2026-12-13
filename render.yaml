@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: thuctaptotnghiep-coursera-api
+    runtime: python
+    plan: starter
+    buildCommand: python -m compileall -q server.py
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    disk:
+      name: coursera-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: AUTH_DB_PATH
+        value: /var/data/accounts.sqlite3
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://nhatnguyen1002.github.io
+      - key: COOKIE_SAMESITE
+        value: None
+      - key: COOKIE_SECURE
+        value: "true"

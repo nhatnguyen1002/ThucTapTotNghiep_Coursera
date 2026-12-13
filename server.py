@@ -26,6 +26,13 @@ PORT = int(os.environ.get("PORT", "5500"))
 SESSION_SECONDS = 7 * 24 * 60 * 60
 MAX_REQUEST_BYTES = 16 * 1024
 EMAIL_PATTERN = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,185}\.[^@\s]{2,}$")
+ALLOWED_CORS_ORIGINS = {
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+}
+COOKIE_SAMESITE = os.environ.get("COOKIE_SAMESITE", "Lax")
+COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "").lower() in {"1", "true", "yes"}
 LOGIN_ATTEMPTS = defaultdict(deque)
 COURSE_CATALOG = (
     {
@@ -367,6 +374,14 @@ class AppHandler(SimpleHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "same-origin")
+        origin = self.headers.get("Origin", "").rstrip("/")
+        if origin and origin in ALLOWED_CORS_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Credentials", "true")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept")
+            self.send_header("Access-Control-Max-Age", "600")
+            self.send_header("Vary", "Origin")
         if Path(urlsplit(self.path).path).suffix.lower() in {".html", ".js", ".css"}:
             self.send_header("Cache-Control", "no-store")
         super().end_headers()
@@ -382,7 +397,15 @@ class AppHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlsplit(self.path).path
-        if path == "/api/session":
+        if path == "/api/health":
+            try:
+                with connect_database() as connection:
+                    connection.execute("SELECT 1")
+            except sqlite3.Error:
+                self.send_json(503, {"status": "unavailable"})
+                return
+            self.send_json(200, {"status": "ok"})
+        elif path == "/api/session":
             self.handle_session()
         elif path == "/api/courses":
             self.handle_course_search()
@@ -390,6 +413,18 @@ class AppHandler(SimpleHTTPRequestHandler):
             self.send_json(404, {"error": "Not found."})
         else:
             super().do_GET()
+
+    def do_OPTIONS(self) -> None:
+        if not urlsplit(self.path).path.startswith("/api/"):
+            self.send_json(404, {"error": "Not found."})
+            return
+        origin = self.headers.get("Origin", "").rstrip("/")
+        if origin not in ALLOWED_CORS_ORIGINS:
+            self.send_json(403, {"error": "Request origin was rejected."})
+            return
+        self.send_response(204)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def handle_course_search(self) -> None:
         query = parse_qs(urlsplit(self.path).query).get("q", [""])[0].strip()
@@ -458,9 +493,9 @@ class AppHandler(SimpleHTTPRequestHandler):
             return True
         parsed_origin = urlsplit(origin)
         return (
-            parsed_origin.scheme == "http"
+            parsed_origin.scheme in {"http", "https"}
             and parsed_origin.netloc.casefold() == self.headers.get("Host", "").casefold()
-        )
+        ) or origin.rstrip("/") in ALLOWED_CORS_ORIGINS
 
     def read_json(self) -> dict:
         if self.headers.get_content_type() != "application/json":
@@ -516,7 +551,14 @@ class AppHandler(SimpleHTTPRequestHandler):
         return morsel.value if morsel else None
 
     def cookie_value(self, token: str, max_age: int = SESSION_SECONDS) -> str:
-        return f"coursera_session={token}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Lax"
+        same_site = COOKIE_SAMESITE
+        if same_site not in {"Lax", "Strict", "None"}:
+            same_site = "Lax"
+        secure_attribute = "; Secure" if COOKIE_SECURE or same_site == "None" else ""
+        return (
+            f"coursera_session={token}; Path=/; Max-Age={max_age}; HttpOnly; "
+            f"SameSite={same_site}{secure_attribute}"
+        )
 
     def handle_session(self) -> None:
         token = self.session_token()

@@ -105,7 +105,7 @@ function showCourseSuggestions(entry, query, delay = 180) {
         const controller = new AbortController();
         activeSearchController = controller;
         try {
-            const response = await fetch(`/api/courses?q=${encodeURIComponent(normalizedQuery)}`, {
+            const response = await fetch(window.apiUrl(`/api/courses?q=${encodeURIComponent(normalizedQuery)}`), {
                 headers: { Accept: "application/json" },
                 signal: controller.signal
             });

@@ -30,6 +30,46 @@ Stop-Process -Id PID_HIEN_RA
 
 Then run `python server.py` again. Do not stop `Code.exe` or unrelated Python processes. Run the built-in server tests with `python -m unittest discover -s tests -v`.
 
+## Deploy with GitHub Pages and a Python API
+
+GitHub Pages hosts the static HTML/CSS/JavaScript and video assets; it does not run
+`server.py`. The login, session, and SQLite-backed course search therefore need a
+separate Python service. This repository includes a GitHub Pages workflow and a
+Render Blueprint for that API.
+
+1. Push the repository, including `.github/workflows/deploy-pages.yml` and
+   `render.yaml`, to the `main` branch.
+2. In Render, create a **Blueprint** from this GitHub repository and deploy the
+   `thuctaptotnghiep-coursera-api` service defined by `render.yaml`. The service
+   exposes `/api/health`; wait until it reports `{"status":"ok"}`. The Blueprint
+   uses a Starter web service and a 1 GB persistent disk for SQLite, which may
+   incur charges according to Render's current pricing.
+3. Copy the service's HTTPS URL, such as `https://your-service.onrender.com`.
+4. In GitHub, open **Settings → Pages** and set the build/deployment source to
+   **GitHub Actions**.
+5. In **Settings → Secrets and variables → Actions → Variables**, add
+   `API_BASE_URL` with the full HTTPS Render URL (no trailing slash).
+6. In **Actions**, run **Deploy static site to GitHub Pages**. Later pushes to
+   HTML, CSS, JavaScript, or `assets/` redeploy the site automatically.
+7. Open `https://nhatnguyen1002.github.io/ThucTapTotNghiep_Coursera/`. Confirm
+   the Render `/api/health` URL returns `{"status":"ok"}`, then test course search
+   and account registration/login.
+
+The API restricts cross-origin requests to the repository's GitHub Pages origin.
+If you change the repository owner or use a custom Pages domain, update
+`CORS_ALLOWED_ORIGINS` in `render.yaml` to the exact frontend origin (scheme and
+host only), redeploy the Render service, and run the Pages workflow again.
+Cross-site session cookies require HTTPS and `SameSite=None`; browser privacy
+settings that block third-party cookies can prevent login sessions from
+persisting. A custom domain for both frontend and API, or serving the frontend
+and API from one origin, avoids that limitation.
+
+The `data/` directory remains ignored and should not be committed. The Render
+persistent disk keeps registered accounts across deployments; it is not a
+substitute for a production database backup strategy. GitHub Pages receives only
+the HTML, CSS, JavaScript, and assets; it does not publish the Python server or
+SQLite database.
+
 ## Course catalog
 
 The individual learning page displays nine featured programs. Select a course card to open its local detail page; detail pages share one responsive template and use a course ID in the URL, for example:

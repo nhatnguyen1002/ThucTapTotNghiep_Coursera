@@ -24,6 +24,7 @@ class ServerPageTests(unittest.TestCase):
             "/learn-meta-frontend.html",
             "/css/learning.css",
             "/js/main.js",
+            "/js/deployment-config.js",
             "/js/google-ai-course.js",
             "/js/ibm-data-course.js",
             "/js/google-healthcare-course.js",

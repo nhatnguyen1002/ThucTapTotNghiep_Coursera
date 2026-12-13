@@ -91,16 +91,16 @@ function updateAccountActions(user) {
 async function requestJson(path, options = {}) {
     let response;
     try {
-        response = await fetch(path, {
+        response = await fetch(window.apiUrl(path), {
             ...options,
-            credentials: "same-origin",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json",
                 ...options.headers,
             },
         });
     } catch {
-        throw new Error("Cannot connect to the server. Start the project with python server.py.");
+        throw new Error("Cannot connect to the API. Check the API URL in the deployment settings and confirm the Python server is running.");
     }
 
     const data = await response.json();
