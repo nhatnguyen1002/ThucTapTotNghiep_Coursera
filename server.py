@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 DATABASE = Path(os.environ.get("AUTH_DB_PATH", ROOT / "data" / "accounts.sqlite3"))
-HOST = os.environ.get("HOST", "127.0.0.1")
+HOST = os.environ.get("HOST", "0.0.0.0" if os.environ.get("RAILWAY_PUBLIC_DOMAIN") else "127.0.0.1")
 PORT = int(os.environ.get("PORT", "5500"))
 SESSION_SECONDS = 7 * 24 * 60 * 60
 MAX_REQUEST_BYTES = 16 * 1024
